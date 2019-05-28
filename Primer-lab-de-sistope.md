@@ -22,3 +22,59 @@ Al padre: el PID del proceso hijo creado. Al hijo: el valor 0.
 Es decir, la única diferencia entre estos procesos (padre e hijos) es el valor de la variable de identificación
 PID.
 A continuación un ejemplo del uso de fork():
+
+III.B. Funciones exec
+La familia de funciones exec() reemplaza la imagen de proceso actual con una nueva imagen de proceso. Acontinuación se detallan los parámetros y el uso de dichas funciones:
+
+* int execl(const char *path, const char *arg, ...);
+
+  * Se le debe entregar el nombre y ruta del fichero ejecutable.
+
+  * Ejemplo:
+    ~~~
+    execl(”/bin/ls”, ”/bin/ls”, ”-l”, (const char *)NULL); 
+    ~~~
+* int execlp(const char *file, const char *arg, ..., (const char *)NULL);
+  * Se le debe entregar el nombre del fichero ejecutable (implementa b´usqueda del programa).
+  * Ejemplo:
+    ~~~
+    execlp(”ls”, ”ls”, ”-l”, (const char *)NULL);
+    ~~~
+
+* int execle(const char *path, const char *arg,..., char * const envp[]);
+  * Se le debe entregar el nombre y ruta del fichero ejecutable, recibe además un arreglo de strings con las variables de entorno
+  * Ejemplo:
+    ~~~
+    char *env[] = {”PATH=/bin”, (const char *)NULL;
+    execle(”ls”, ”ls”, ”-l”,(const char *)NULL, char *env[]);
+    ~~~
+
+* int execv(const char *path, char *const argv[]);
+  * Se le debe entregar el nombre y ruta del fichero ejecutable, recibe además un arreglo de strings con los argumentos del programa
+  * Ejemplo:
+    ~~~
+    char *argv[] = {”/bin/ls”,”-l”, (const char*)NULL};
+    execv(”ls”,argv);
+    ~~~
+
+* int execvp(const char *file, char *const argv[]);
+  * Se le debe entregar el nombre del fichero ejecutable (implementa b´usqueda del programa), recibe además un arreglo de strings con los argumentos del programa
+  * Ejemplo:
+    ~~~
+    char *argv[] = {”ls”,”-l”, (const char*)NULL};
+    execvp(”ls”,argv);
+    ~~~
+
+* int execvpe(const char *file, char *const argv[], char *const envp[]);
+  * Se le debe entregar el nombre del fichero ejecutable (implementa b´usqueda del programa), recibe además un arreglo de strings con los argumentos del programa y un arreglo de strings con las variables de entorno
+  * Ejemplo:
+    ~~~
+    char *env[] = {”PATH=/bin”, (const char *)NULL};
+    char *argv[] = {”ls”,”-l”, (const char*)NULL};
+    execvpe(”ls”,argv,env);
+    ~~~
+
+Tomar en consideración que por convención se utiliza como primer argumento el nombre del archivo ejecutable
+y además todos los arreglos de string deben tener un puntero NULL al final, esto le indica al computador
+que debe dejar de buscar elementos.
+Otra cosa importante es que la definición de estas funciones vienen incluidas en la biblioteca unistd.h, que algunos compiladores la incluyen por defecto, pero en ciertos sistemas operativos deben ser incluidas explícitamente al comienzo del archivo con la sentencia #include <unistd.h>.
