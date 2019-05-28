@@ -23,8 +23,8 @@ Es decir, la única diferencia entre estos procesos (padre e hijos) es el valor 
 PID.
 A continuación un ejemplo del uso de fork():
 
-#### III.B. Funciones exec
-La familia de funciones exec() reemplaza la imagen de proceso actual con una nueva imagen de proceso. Acontinuación se detallan los parámetros y el uso de dichas funciones:
+##### III.B. Funciones exec
+La familia de funciones exec() reemplaza la imagen de proceso actual con una nueva imagen de proceso. A continuación se detallan los parámetros y el uso de dichas funciones:
 
 * int execl(const char *path, const char *arg, ...);
 
