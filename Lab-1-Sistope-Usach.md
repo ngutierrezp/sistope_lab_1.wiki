@@ -77,4 +77,5 @@ La familia de funciones exec() reemplaza la imagen de proceso actual con una nue
 Tomar en consideración que por convención se utiliza como primer argumento el nombre del archivo ejecutable
 y además todos los arreglos de string deben tener un puntero NULL al final, esto le indica al computador
 que debe dejar de buscar elementos.
-Otra cosa importante es que la definición de estas funciones vienen incluidas en la biblioteca unistd.h, que algunos compiladores la incluyen por defecto, pero en ciertos sistemas operativos deben ser incluidas explícitamente al comienzo del archivo con la sentencia #include <unistd.h>.
+Otra cosa importante es que la definición de estas funciones vienen incluidas en la biblioteca unistd.h, que algunos compiladores la incluyen por defecto, pero en ciertos sistemas operativos deben ser incluidas explícitamente al comienzo del archivo con la sentencia 
+`#include <unistd.h>`
