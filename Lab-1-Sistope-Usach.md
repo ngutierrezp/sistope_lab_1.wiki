@@ -79,3 +79,9 @@ y además todos los arreglos de string deben tener un puntero NULL al final, est
 que debe dejar de buscar elementos.
 Otra cosa importante es que la definición de estas funciones vienen incluidas en la biblioteca unistd.h, que algunos compiladores la incluyen por defecto, pero en ciertos sistemas operativos deben ser incluidas explícitamente al comienzo del archivo con la sentencia 
 `#include <unistd.h>`
+
+##### III.C. Funciones pipe
+En sistemas operativos basados en UNIX, las funciones pipe son útiles para comunicar procesos relacionados
+(padre-hijo). Cabe destacar que la comunicación establecida es de una sola vía, es decir, un proceso escribe
+mientras que el receptor solo puede leer lo recibido. Si un proceso intenta leer antes de que algo sea escrito
+en el pipe, este se suspender´a hasta que se escriba en el pipe.
